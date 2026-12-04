@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Runner 3D</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="game-container"></div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-item" id="score">SCORE: 0</div>
+    <div class="hud-item" id="speed">SPEED: 1x</div>
+    <div class="hud-item" id="combo">COMBO: x1</div>
+  </div>
+
+  <!-- Mobile Controls -->
+  <div id="mobile-controls" class="hidden">
+    <div class="control-btn" data-action="left">◀</div>
+    <div class="control-btn" data-action="right">▶</div>
+    <div class="control-btn" data-action="jump">⬆</div>
+  </div>
+
+  <!-- Start Screen -->
+  <div id="start-screen" class="screen">
+    <h1>NEON RUNNER</h1>
+    <p class="subtitle">3D CYBERPUNK</p>
+    <div class="instructions">
+      <p>Run through the neon city. Dodge obstacles and collect energy crystals!</p>
+      <p class="controls">← → to move | ↑ / Space to jump</p>
+      <p class="mobile-hint">📱 Touch controls available on mobile</p>
+    </div>
+    <button id="start-btn">START GAME</button>
+  </div>
+
+  <!-- Game Over Screen -->
+  <div id="gameover-screen" class="screen hidden">
+    <h1>GAME OVER</h1>
+    <p class="final-score">SCORE: <span id="final-score">0</span></p>
+    <p class="high-score">HIGH SCORE: <span id="high-score">0</span></p>
+    <button class="restart-btn" onclick="restartGame()">PLAY AGAIN</button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

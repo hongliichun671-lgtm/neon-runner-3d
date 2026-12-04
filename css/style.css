@@ -1,0 +1,185 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  background: #0a0a1a;
+  font-family: 'Courier New', monospace;
+}
+
+#game-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#game-container canvas {
+  display: block;
+}
+
+/* HUD */
+#hud {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 10;
+  pointer-events: none;
+}
+
+#hud.hidden {
+  display: none;
+}
+
+.hud-item {
+  color: #00ffff;
+  font-size: 18px;
+  font-weight: bold;
+  text-shadow: 0 0 10px #00ffff;
+  background: rgba(0, 20, 40, 0.5);
+  padding: 10px 15px;
+  border: 1px solid #00ffff;
+  border-radius: 5px;
+  backdrop-filter: blur(4px);
+}
+
+/* Screens */
+.screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(5, 5, 20, 0.92);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.screen.hidden {
+  display: none;
+}
+
+.screen h1 {
+  font-size: 56px;
+  color: #00ffff;
+  text-shadow: 0 0 20px #00ffff;
+  margin-bottom: 10px;
+  letter-spacing: 3px;
+}
+
+.subtitle {
+  font-size: 28px;
+  color: #ff00ff;
+  text-shadow: 0 0 20px #ff00ff;
+  margin-bottom: 20px;
+}
+
+.instructions {
+  margin: 30px 0;
+  font-size: 18px;
+  line-height: 1.9;
+  max-width: 500px;
+}
+
+.controls {
+  color: #ffff00;
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+.mobile-hint {
+  color: #888;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.final-score {
+  font-size: 32px;
+  color: #00ff88;
+  text-shadow: 0 0 15px #00ff88;
+  margin: 20px 0;
+}
+
+.high-score {
+  font-size: 20px;
+  color: #ffff00;
+  text-shadow: 0 0 10px #ffff00;
+  margin-bottom: 20px;
+}
+
+button {
+  font-family: inherit;
+  font-size: 24px;
+  padding: 15px 40px;
+  background: transparent;
+  color: #00ffff;
+  border: 2px solid #00ffff;
+  border-radius: 5px;
+  cursor: pointer;
+  text-shadow: 0 0 10px #00ffff;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+  transition: all 0.3s;
+  letter-spacing: 2px;
+}
+
+button:hover {
+  background: #00ffff;
+  color: #0a0a1a;
+  box-shadow: 0 0 30px #00ffff;
+  text-shadow: none;
+}
+
+/* Mobile Controls */
+#mobile-controls {
+  position: fixed;
+  bottom: 30px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  z-index: 15;
+}
+
+#mobile-controls.hidden {
+  display: none;
+}
+
+.control-btn {
+  width: 70px;
+  height: 70px;
+  background: rgba(0, 255, 255, 0.2);
+  border: 2px solid #00ffff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  color: #00ffff;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.control-btn:active {
+  background: rgba(0, 255, 255, 0.5);
+}
+
+@media (max-width: 600px) {
+  .screen h1 { font-size: 36px; }
+  .subtitle { font-size: 20px; }
+  .hud-item { font-size: 13px; padding: 8px 10px; }
+  .instructions { font-size: 15px; }
+}
